@@ -1,5 +1,3 @@
-"""Capture explicit machine/container limits without usernames or credentials."""
-
 import json
 import subprocess
 import platform

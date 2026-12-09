@@ -1,5 +1,3 @@
-"""Reproducible MINDS-14 ru-RU baseline. No test data in fitting or selection."""
-
 import hashlib
 import json
 from pathlib import Path
@@ -67,7 +65,7 @@ def main():
         path.write_bytes(r.content)
     df = pd.read_parquet(path)
     df["text"] = df.transcription.str.strip()
-    # Normalized duplicate texts must not cross partitions.
+
     norm = (
         df.text.str.lower()
         .str.replace(r"[^\w\s]", "", regex=True)
@@ -158,7 +156,7 @@ def main():
         json.dumps(manifest, ensure_ascii=False, indent=2)
     )
     samples = []
-    # First six test rows, selected before inspecting ASR output or predictions.
+
     for k, idx in enumerate(test[:6]):
         audio = df.loc[idx].audio
         filename = f"test-{k + 1:02d}.wav"

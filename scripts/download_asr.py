@@ -1,5 +1,3 @@
-"""Fetch an immutable checkpoint once and verify cached files on subsequent starts."""
-
 import hashlib
 import json
 import os

@@ -1,5 +1,3 @@
-"""Stop only VoiceDesk broker, submit, restore and verify durable outbox + redelivery."""
-
 import json
 import subprocess
 import time
@@ -34,7 +32,7 @@ def main():
     done = wait(rid, timeout=120)
     assert done["status"] == "done"
     result["after_broker_restart"] = done
-    # Re-send the same ID. Acknowledgement must not recompute or create a second row.
+
     code = (
         "from app.common import broker,QUEUE; import json; c,ch=broker(); ch.basic_publish(exchange='',routing_key=QUEUE,body=json.dumps({'id': '"
         + rid

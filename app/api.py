@@ -118,7 +118,7 @@ async def submit_audio(file: UploadFile = File(...)):
     ext = Path(file.filename or "").suffix.lower()
     if ext not in {".wav", ".mp3", ".m4a", ".ogg", ".flac", ".webm"}:
         raise HTTPException(415, "Поддерживаются WAV, MP3, M4A, OGG, FLAC, WebM")
-    # Bound memory and disk consumption before accepting a task.
+
     content = await file.read(10 * 1024 * 1024 + 1)
     await file.close()
     if not content:

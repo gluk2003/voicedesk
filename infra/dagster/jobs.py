@@ -6,7 +6,6 @@ from dagster import op, job, ScheduleDefinition, DefaultScheduleStatus, Definiti
 @op
 def refresh_hourly(context):
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
-        # Rebuild small demo mart atomically: retries cannot duplicate counts.
         conn.execute("DELETE FROM hourly_metrics")
         result = conn.execute("""INSERT INTO hourly_metrics(hour,total,completed,failed,review,avg_latency_ms,p95_latency_ms,labeled,correct)
             SELECT date_trunc('hour',created_at), count(*), count(*) FILTER(WHERE status='done'),

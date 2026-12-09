@@ -1,5 +1,3 @@
-"""Evaluate remaining 99 test clips, excluding six development/demo clips."""
-
 import json
 import hashlib
 import requests
@@ -62,7 +60,7 @@ def main():
         r["word_errors"] = distance(words(row["text"]), words(r["transcript"] or ""))
         r["reference_words"] = len(words(row["text"]))
         records.append(r)
-        # Save progress so an interrupted evaluation is auditable.
+
         (ROOT / "results/audio-evaluation-progress.json").write_text(
             json.dumps(records, ensure_ascii=False, indent=2)
         )

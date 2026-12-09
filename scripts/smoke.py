@@ -1,5 +1,3 @@
-"""Exercise the real Compose stack and save every observed result."""
-
 import concurrent.futures
 import io
 import json
@@ -75,7 +73,7 @@ def main():
         call("POST", "/api/requests/text", json={"text": "zzzzzzzzzzzz"})["id"]
     )
     assert result["unknown"]["needs_review"] is True
-    # Bad media and long recordings must become terminal failures, without blocking the queue.
+
     result["invalid_audio"] = wait(
         call(
             "POST",

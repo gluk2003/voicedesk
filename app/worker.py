@@ -15,7 +15,6 @@ _asr = None
 
 
 def decode_bounded(path):
-    """Decode incrementally; stop decompression of long/oversized audio early."""
     chunks = []
     length = 0
     with av.open(path) as container:
@@ -122,7 +121,6 @@ def process(rid):
             text, duration = transcribe(row["audio_path"])
         result = classify(text)
     except Exception as e:
-        # Terminal input/model errors are visible; infrastructure DB errors propagate and requeue.
         error = str(e)[:500]
         with db() as conn:
             conn.execute(
@@ -156,7 +154,7 @@ def process(rid):
             needs_review=result["needs_review"],
             latency_ms=round(elapsed, 2),
         )
-    # Uploaded audio is removed after processing; built-in licensed samples are retained.
+
     if row["audio_path"] and Path(row["audio_path"]).parent == UPLOADS:
         Path(row["audio_path"]).unlink(missing_ok=True)
 

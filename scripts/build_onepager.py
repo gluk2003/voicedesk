@@ -1,5 +1,3 @@
-"""Render the one-page project brief from measured results (ReportLab)."""
-
 import json
 from pathlib import Path
 import argparse
@@ -14,7 +12,7 @@ p = argparse.ArgumentParser()
 p.add_argument("--font-dir", default="/System/Library/Fonts/Supplemental")
 args = p.parse_args()
 f = Path(args.font_dir)
-# On Linux pass a directory with DejaVuSans.ttf and DejaVuSans-Bold.ttf.
+
 regular = f / "Arial.ttf" if (f / "Arial.ttf").exists() else f / "DejaVuSans.ttf"
 bold = (
     f / "Arial Bold.ttf"
@@ -76,12 +74,12 @@ y = para(
 y = para(
     44,
     y - 5,
-    "Ценность: меньше ручной сортировки и переводов между отделами. Это бизнес-гипотеза; экономический эффект в реальной поддержке не измерялся.",
+    "Сервис помогает сократить ручную сортировку и переводы между отделами. Экономический эффект в реальной поддержке пока не измерялся.",
     size=9,
     leading=13,
     color=gray,
 )
-y = section(y - 25, "02", "Работающий сервис")
+y = section(y - 25, "02", "Как это работает")
 for title, detail in [
     ("Пользователь", "Загрузка аудио или текста → статус → расшифровка и тема."),
     ("Оператор", "История, фильтры, исправление темы, аналитика обращений."),
@@ -97,7 +95,7 @@ y = para(
     size=9,
     leading=14,
 )
-y = section(y - 25, "03", "Данные и компактные модели")
+y = section(y - 25, "03", "Данные и модели")
 y = para(
     44,
     y,
@@ -106,7 +104,7 @@ y = para(
     leading=14,
 )
 y -= 13
-# Three equal metric columns with deliberately distinct denominators.
+
 a = json.loads((ROOT / "results/audio-evaluation.json").read_text())["summary"]
 b = s["text_benchmark"]
 metrics = [
@@ -131,7 +129,7 @@ y = para(
     leading=12,
     color=gray,
 )
-y = section(y - 24, "04", "Запуск и воспроизводимость")
+y = section(y - 24, "04", "Запуск")
 y = para(44, y, "docker compose up --build -d", size=12, font="Bold", leading=17)
 y = para(
     44,
@@ -146,7 +144,7 @@ c.linkURL("https://github.com/gluk2003/voicedesk", (44, 42, 300, 57), relative=0
 text(
     44,
     30,
-    "Финальный проект · Проектирование систем машинного обучения · 09.12.2026",
+    "VoiceDesk · 09.12.2026",
     8,
     "Body",
     gray,
