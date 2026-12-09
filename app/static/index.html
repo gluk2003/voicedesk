@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VoiceDesk — поддержка начинается с голоса</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"
+        ><span class="mark">v<span>ı</span></span
+        >VoiceDesk<span class="tag">LAB</span></a
+      >
+      <nav>
+        <button class="nav active" data-view="inbox">Обращения</button
+        ><button class="nav" data-view="analytics">Аналитика</button
+        ><a href="/docs" target="_blank" rel="noopener">API ↗</a>
+      </nav>
+      <span class="live"><i></i>Локальная обработка</span>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <div class="eyebrow">ГОЛОС → ТЕКСТ → ТЕМА</div>
+          <h1>Услышать. Понять.<br /><em>Направить.</em></h1>
+          <p>
+            Короткие обращения попадают в нужную очередь.<br />Если модель
+            сомневается — решение остаётся за оператором.
+          </p>
+        </div>
+        <div class="wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span
+          ><span></span><span></span><span></span><span></span><span></span
+          ><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </section>
+      <div id="notice" role="status" hidden></div>
+      <section id="inbox-view">
+        <div class="workspace">
+          <section class="card composer">
+            <div class="section-title">
+              <span class="step">01</span>
+              <h2>Новое обращение</h2>
+            </div>
+            <div class="switch">
+              <button id="text-tab" class="selected">Текст</button
+              ><button id="audio-tab">Аудиозапись</button>
+            </div>
+            <form id="text-form">
+              <label for="text">Что случилось?</label
+              ><textarea
+                id="text"
+                required
+                minlength="3"
+                maxlength="4000"
+                placeholder="Например: я потерял карту, помогите её заблокировать"
+              ></textarea>
+              <div class="form-foot">
+                <small>На русском · до 4 000 символов</small
+                ><button class="primary" type="submit">
+                  Отправить <span>↗</span>
+                </button>
+              </div>
+            </form>
+            <form id="audio-form" hidden>
+              <label class="drop" for="audio"
+                ><span class="upload-icon">↑</span
+                ><strong id="file-name">Выбрать аудиозапись</strong
+                ><small
+                  >WAV, MP3, M4A, OGG, FLAC, WebM<br />До 60 секунд и 10
+                  МБ</small
+                ><input
+                  id="audio"
+                  type="file"
+                  accept=".wav,.mp3,.m4a,.ogg,.flac,.webm"
+                  required
+              /></label>
+              <div class="form-foot">
+                <small>Файл удалится после обработки</small
+                ><button class="primary" type="submit">
+                  Распознать <span>↗</span>
+                </button>
+              </div>
+            </form>
+            <div class="examples">
+              <div class="eyebrow">ПОПРОБОВАТЬ НА ЗАПИСИ</div>
+              <p>Реальные обращения из тестовой выборки MINDS-14.</p>
+              <div id="samples"></div>
+            </div>
+          </section>
+          <section class="card result">
+            <div class="section-title">
+              <span class="step">02</span>
+              <h2>Результат обработки</h2>
+              <span id="result-status" class="badge">Ожидает обращения</span>
+            </div>
+            <div id="result-body" class="result-body">
+              <div class="empty">
+                <span class="empty-icon">⌁</span>
+                <h3>Здесь появится ответ</h3>
+                <p>
+                  Отправьте текст или запись.<br />Мы покажем расшифровку и
+                  предложенную тему.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+        <section class="card history">
+          <div class="section-title">
+            <h2>История обращений</h2>
+            <span class="muted" id="history-count"></span>
+            <div class="filters">
+              <select id="status-filter" aria-label="Фильтр по статусу">
+                <option value="">Все статусы</option>
+                <option value="done">Обработаны</option>
+                <option value="queued">В очереди</option>
+                <option value="processing">В работе</option>
+                <option value="failed">Ошибка</option></select
+              ><select id="intent-filter" aria-label="Фильтр по теме">
+                <option value="">Все темы</option></select
+              ><button class="subtle" id="refresh">Обновить ↻</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Время</th>
+                  <th>Обращение</th>
+                  <th>Тема</th>
+                  <th>Маршрут</th>
+                  <th>Время модели</th>
+                </tr>
+              </thead>
+              <tbody id="history-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+      <section id="analytics-view" hidden>
+        <div id="stats" class="stats"></div>
+        <div class="analytics-grid">
+          <section class="card">
+            <div class="section-title">
+              <h2>Темы обращений</h2>
+              <span class="muted">За всё время</span>
+            </div>
+            <div id="bars"></div>
+          </section>
+          <section class="card">
+            <div class="section-title"><h2>Качество и обратная связь</h2></div>
+            <div id="quality"></div>
+            <div class="links">
+              <a
+                href="http://localhost:3002/d/voicedesk/voicedesk"
+                target="_blank"
+                rel="noopener"
+                >Мониторинг Grafana ↗</a
+              ><a href="http://localhost:3001" target="_blank" rel="noopener"
+                >Расписание Dagster ↗</a
+              >
+            </div>
+          </section>
+        </div>
+        <section class="card">
+          <div class="section-title">
+            <h2>Почасовая витрина</h2>
+            <span class="muted" id="etl-time"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Час</th>
+                  <th>Всего</th>
+                  <th>Готово</th>
+                  <th>Ручная проверка</th>
+                  <th>Ошибки</th>
+                  <th>p95 модели</th>
+                </tr>
+              </thead>
+              <tbody id="hourly"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+      <footer>
+        <span>VoiceDesk · учебный MLOps-проект</span
+        ><span>14 тем · русский язык · CPU inference</span>
+      </footer>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

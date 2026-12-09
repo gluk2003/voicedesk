@@ -1,0 +1,7 @@
+{
+  "samples": 12,
+  "max_observed_total_mib": 1538.43,
+  "min_observed_total_mib": 1417.73,
+  "max_observed_worker_mib": 861.2,
+  "note": "Sum of docker stats reported memory for VoiceDesk containers; excludes VM/engine overhead and is not a continuous peak measurement."
+}

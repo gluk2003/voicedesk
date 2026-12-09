@@ -1,0 +1,16 @@
+apiVersion: 1
+datasources:
+  - name: VoiceDesk PostgreSQL
+    uid: voicedesk-postgres
+    type: postgres
+    access: proxy
+    url: postgres:5432
+    user: grafana
+    isDefault: true
+    jsonData:
+      database: voicedesk
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+    secureJsonData:
+      password: grafana_demo

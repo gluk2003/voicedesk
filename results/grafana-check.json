@@ -1,0 +1,52 @@
+[
+  {
+    "panel": "Обращения",
+    "status": 200,
+    "frames": 1
+  },
+  {
+    "panel": "Ручная проверка",
+    "status": 200,
+    "frames": 1
+  },
+  {
+    "panel": "Ошибки",
+    "status": 200,
+    "frames": 1
+  },
+  {
+    "panel": "p95 времени модели",
+    "status": 200,
+    "frames": 1
+  },
+  {
+    "panel": "Темы обращений",
+    "status": 200,
+    "frames": 1
+  },
+  {
+    "panel": "Статусы обработки",
+    "status": 200,
+    "frames": 1
+  },
+  {
+    "panel": "Accuracy по оценкам операторов",
+    "status": 200,
+    "frames": 1
+  },
+  {
+    "panel": "Число оценок операторов",
+    "status": 200,
+    "frames": 1
+  },
+  {
+    "panel": "Возраст витрины ETL",
+    "status": 200,
+    "frames": 1
+  },
+  {
+    "panel": "Почасовая витрина (Dagster)",
+    "status": 200,
+    "frames": 1
+  }
+]

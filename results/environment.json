@@ -1,0 +1,58 @@
+{
+  "client_platform": "macOS-26.3.1-arm64-arm-64bit",
+  "client_arch": "arm64",
+  "docker_version": "29.5.2",
+  "compose_version": "5.5.1",
+  "docker_cpus": 4,
+  "docker_memory_bytes": 8307167232,
+  "services": [
+    {
+      "name": "voicedesk-api-1",
+      "image": "voicedesk-app:local",
+      "memory_limit_bytes": 402653184,
+      "nano_cpus": 0,
+      "oom_killed": false,
+      "status": "running"
+    },
+    {
+      "name": "voicedesk-grafana-1",
+      "image": "grafana/grafana:11.6.1",
+      "memory_limit_bytes": 402653184,
+      "nano_cpus": 0,
+      "oom_killed": false,
+      "status": "running"
+    },
+    {
+      "name": "voicedesk-postgres-1",
+      "image": "postgres:16.8-bookworm",
+      "memory_limit_bytes": 536870912,
+      "nano_cpus": 0,
+      "oom_killed": false,
+      "status": "running"
+    },
+    {
+      "name": "voicedesk-rabbitmq-1",
+      "image": "rabbitmq:4.1.0-alpine",
+      "memory_limit_bytes": 536870912,
+      "nano_cpus": 0,
+      "oom_killed": false,
+      "status": "running"
+    },
+    {
+      "name": "voicedesk-scheduler-1",
+      "image": "voicedesk-scheduler",
+      "memory_limit_bytes": 1610612736,
+      "nano_cpus": 0,
+      "oom_killed": false,
+      "status": "running"
+    },
+    {
+      "name": "voicedesk-worker-1",
+      "image": "voicedesk-app:local",
+      "memory_limit_bytes": 1610612736,
+      "nano_cpus": 2000000000,
+      "oom_killed": false,
+      "status": "running"
+    }
+  ]
+}

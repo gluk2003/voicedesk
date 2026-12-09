@@ -1,0 +1,305 @@
+{
+  "uid": "voicedesk",
+  "title": "VoiceDesk",
+  "schemaVersion": 40,
+  "version": 1,
+  "refresh": "10s",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Обращения",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "voicedesk-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT count(*) AS requests FROM requests WHERE $__timeFilter(created_at)",
+          "rawQuery": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 2,
+      "title": "Ручная проверка",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "voicedesk-postgres"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT count(*) AS review FROM requests WHERE needs_review AND $__timeFilter(created_at)",
+          "rawQuery": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 3,
+      "title": "Ошибки",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "voicedesk-postgres"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT count(*) AS failures FROM requests WHERE status='failed' AND $__timeFilter(created_at)",
+          "rawQuery": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 4,
+      "title": "p95 времени модели",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "voicedesk-postgres"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT percentile_cont(.95) WITHIN GROUP(ORDER BY latency_ms) AS p95_ms FROM requests WHERE status='done' AND $__timeFilter(created_at)",
+          "rawQuery": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 5,
+      "title": "Темы обращений",
+      "type": "barchart",
+      "datasource": {
+        "type": "postgres",
+        "uid": "voicedesk-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT intent_name AS intent,count(*) AS requests FROM requests WHERE status='done' AND $__timeFilter(created_at) GROUP BY intent_name ORDER BY requests DESC",
+          "rawQuery": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 6,
+      "title": "Статусы обработки",
+      "type": "piechart",
+      "datasource": {
+        "type": "postgres",
+        "uid": "voicedesk-postgres"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT status,count(*) AS requests FROM requests WHERE $__timeFilter(created_at) GROUP BY status",
+          "rawQuery": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 7,
+      "title": "Accuracy по оценкам операторов",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "voicedesk-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT avg((feedback_intent=intent)::int)::float AS accuracy FROM requests WHERE status='done' AND feedback_intent IS NOT NULL AND $__timeFilter(created_at)",
+          "rawQuery": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 8,
+      "title": "Число оценок операторов",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "voicedesk-postgres"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 12,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT count(*) AS labeled FROM requests WHERE status='done' AND feedback_intent IS NOT NULL AND $__timeFilter(created_at)",
+          "rawQuery": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 9,
+      "title": "Возраст витрины ETL",
+      "type": "stat",
+      "datasource": {
+        "type": "postgres",
+        "uid": "voicedesk-postgres"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 12,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT extract(epoch FROM now()-max(completed_at))::float AS seconds_since_refresh FROM etl_runs",
+          "rawQuery": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 10,
+      "title": "Почасовая витрина (Dagster)",
+      "type": "table",
+      "datasource": {
+        "type": "postgres",
+        "uid": "voicedesk-postgres"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "table",
+          "rawSql": "SELECT hour,total,completed,failed,review,avg_latency_ms,p95_latency_ms,labeled,correct FROM hourly_metrics WHERE $__timeFilter(hour) ORDER BY hour DESC",
+          "rawQuery": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {}
+    }
+  ],
+  "tags": [
+    "voicedesk",
+    "mlops"
+  ],
+  "editable": true
+}

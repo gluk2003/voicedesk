@@ -1,0 +1,129 @@
+name: voicedesk
+x-app: &app
+  image: voicedesk-app:local
+  environment: &env
+    DATABASE_URL: postgresql://voicedesk:voicedesk_demo@postgres:5432/voicedesk
+    BROKER_URL: amqp://voicedesk:voicedesk_demo@rabbitmq:5672/%2F
+    ASR_PATH: /models/whisper-small
+    UPLOAD_DIR: /data/uploads
+    OMP_NUM_THREADS: "2"
+    OPENBLAS_NUM_THREADS: "1"
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+services:
+  postgres:
+    image: postgres:16.8-bookworm
+    environment:
+      POSTGRES_DB: voicedesk
+      POSTGRES_USER: voicedesk
+      POSTGRES_PASSWORD: voicedesk_demo
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./infra/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U voicedesk -d voicedesk"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 512m
+    restart: unless-stopped
+  rabbitmq:
+    image: rabbitmq:4.1.0-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: voicedesk
+      RABBITMQ_DEFAULT_PASS: voicedesk_demo
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "+S 2:2"
+    volumes:
+      - rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: [CMD, rabbitmq-diagnostics, -q, ping]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    mem_limit: 512m
+    restart: unless-stopped
+  model-init:
+    <<: *app
+    pull_policy: never
+    command: [python, scripts/download_asr.py]
+    volumes:
+      - asr:/models
+    restart: "on-failure:3"
+    mem_limit: 512m
+  api:
+    <<: *app
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test:
+        [
+          CMD,
+          python,
+          -c,
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 384m
+  worker:
+    <<: *app
+    pull_policy: never
+    command: [python, -m, app.worker]
+    volumes:
+      - uploads:/data/uploads
+      - asr:/models:ro
+    depends_on:
+      postgres: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+      model-init: { condition: service_completed_successfully }
+    mem_limit: 1536m
+    cpus: 2
+  scheduler:
+    build:
+      context: .
+      dockerfile: infra/dagster/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://voicedesk:voicedesk_demo@postgres:5432/voicedesk
+      DAGSTER_HOME: /dagster
+    volumes:
+      - dagster:/dagster
+    ports: ["127.0.0.1:3001:3000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    mem_limit: 1536m
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:11.6.1
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: voicedesk_demo
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - grafana:/var/lib/grafana
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3002:3000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+    mem_limit: 384m
+    restart: unless-stopped
+volumes:
+  postgres:
+  rabbitmq:
+  uploads:
+  asr:
+  dagster:
+  grafana:

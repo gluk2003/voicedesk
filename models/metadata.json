@@ -1,0 +1,372 @@
+{
+  "version": "minds14-ru-tfidf-v1",
+  "dataset": {
+    "id": "PolyAI/minds14",
+    "revision": "40ce77cb32a384e4d50a568e1ec39ac804019d33",
+    "config": "ru-RU",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/PolyAI/minds14/resolve/40ce77cb32a384e4d50a568e1ec39ac804019d33/ru-RU/train-00000-of-00001.parquet",
+    "sha256": "2846c833feb8f341086f33335582a411f968da62e0ce6d4a589ca5a61830c79b"
+  },
+  "rows": 525,
+  "split_sizes": {
+    "train": 315,
+    "validation": 105,
+    "test": 105
+  },
+  "seed": [
+    42,
+    43
+  ],
+  "selection": [
+    {
+      "C": 1.0,
+      "validation_macro_f1": 0.9581772102780507
+    },
+    {
+      "C": 3.0,
+      "validation_macro_f1": 0.9694877951180473
+    },
+    {
+      "C": 10.0,
+      "validation_macro_f1": 0.9592313848616371
+    }
+  ],
+  "selected_C": 3.0,
+  "threshold": 0.17999999999999997,
+  "validation_auto_coverage": 0.9714285714285714,
+  "validation_auto_accuracy": 0.9803921568627451,
+  "test_accuracy": 0.9428571428571428,
+  "test_macro_f1": 0.9415192650486768,
+  "test_auto_coverage": 0.9714285714285714,
+  "test_auto_accuracy": 0.9705882352941176,
+  "test_accepted": 102,
+  "test_total": 105,
+  "classification_report": {
+    "abroad": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7.0
+    },
+    "address": {
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.9230769230769231,
+      "support": 7.0
+    },
+    "app_error": {
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1-score": 0.9333333333333333,
+      "support": 7.0
+    },
+    "atm_limit": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 8.0
+    },
+    "balance": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 8.0
+    },
+    "business_loan": {
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1-score": 0.9411764705882353,
+      "support": 8.0
+    },
+    "card_issues": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1-score": 0.8,
+      "support": 8.0
+    },
+    "cash_deposit": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 9.0
+    },
+    "direct_debit": {
+      "precision": 1.0,
+      "recall": 0.5714285714285714,
+      "f1-score": 0.7272727272727273,
+      "support": 7.0
+    },
+    "freeze": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7.0
+    },
+    "high_value_payment": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7.0
+    },
+    "joint_account": {
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1-score": 0.9333333333333333,
+      "support": 8.0
+    },
+    "latest_transactions": {
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.9230769230769231,
+      "support": 7.0
+    },
+    "pay_bill": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7.0
+    },
+    "accuracy": 0.9428571428571428,
+    "macro avg": {
+      "precision": 0.9593253968253969,
+      "recall": 0.9400510204081634,
+      "f1-score": 0.9415192650486768,
+      "support": 105.0
+    },
+    "weighted avg": {
+      "precision": 0.9578042328042328,
+      "recall": 0.9428571428571428,
+      "f1-score": 0.94231807408278,
+      "support": 105.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7
+    ]
+  ],
+  "training_seconds": 0.9969899579882622,
+  "model_sha256": "3451eba52c3c52669ac0042d291b4edfc9686275f003afec89be9f495e2341a8"
+}

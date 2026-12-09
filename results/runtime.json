@@ -1,0 +1,1 @@
+{"python": "3.11.12", "platform": "Linux-6.8.0-117-generic-aarch64-with-glibc2.36", "ctranslate2": "4.9.2", "compute_types": ["float32", "int8", "int8_float32"], "model_threshold": 0.17999999999999997}

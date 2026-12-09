@@ -1,0 +1,854 @@
+[
+  {
+    "time_utc": "2026-12-09T18:42:53.656011+00:00",
+    "containers": [
+      {
+        "BlockIO": "0B / 983kB",
+        "CPUPerc": "70.53%",
+        "Container": "3600c078d7bc99db5cc9d0928996a618191cc0563febfb0c2ce0da929169c07d",
+        "ID": "3600c078d7bc",
+        "MemPerc": "50.59%",
+        "MemUsage": "777.1MiB / 1.5GiB",
+        "Name": "voicedesk-worker-1",
+        "NetIO": "216kB / 189kB",
+        "PIDs": "12"
+      },
+      {
+        "BlockIO": "0B / 233kB",
+        "CPUPerc": "3.24%",
+        "Container": "8c9bfee11f7f9f4704ee5a3472fbaef4a4e419c931fd4b99348a690f20b5b66f",
+        "ID": "8c9bfee11f7f",
+        "MemPerc": "10.67%",
+        "MemUsage": "40.99MiB / 384MiB",
+        "Name": "voicedesk-api-1",
+        "NetIO": "3MB / 1MB",
+        "PIDs": "6"
+      },
+      {
+        "BlockIO": "0B / 2.92MB",
+        "CPUPerc": "2.68%",
+        "Container": "12f060cc488c6a79b6ab1641c21ef21ca2f07d6d48d4109548481ae83e57621f",
+        "ID": "12f060cc488c",
+        "MemPerc": "29.97%",
+        "MemUsage": "460.4MiB / 1.5GiB",
+        "Name": "voicedesk-scheduler-1",
+        "NetIO": "3.37kB / 2.25kB",
+        "PIDs": "50"
+      },
+      {
+        "BlockIO": "799kB / 70.3MB",
+        "CPUPerc": "0.17%",
+        "Container": "b4ca54a9bb5d68fb89bedad3db0f608ff70f7e0e750bc9f3479d32a29a8e4654",
+        "ID": "b4ca54a9bb5d",
+        "MemPerc": "18.19%",
+        "MemUsage": "69.84MiB / 384MiB",
+        "Name": "voicedesk-grafana-1",
+        "NetIO": "13.5MB / 200kB",
+        "PIDs": "16"
+      },
+      {
+        "BlockIO": "0B / 57MB",
+        "CPUPerc": "3.38%",
+        "Container": "60114ef9efec25f4d20456eabfd5844f48df7cff76dc21c25e1005a31337bf09",
+        "ID": "60114ef9efec",
+        "MemPerc": "5.48%",
+        "MemUsage": "28.08MiB / 512MiB",
+        "Name": "voicedesk-postgres-1",
+        "NetIO": "3.13MB / 8.69MB",
+        "PIDs": "7"
+      },
+      {
+        "BlockIO": "123kB / 176kB",
+        "CPUPerc": "69.86%",
+        "Container": "3540f01e3cdc7caaa6b8e12e6fc9a7516d32a4c344389fdf30a70cb995aa6506",
+        "ID": "3540f01e3cdc",
+        "MemPerc": "14.05%",
+        "MemUsage": "71.95MiB / 512MiB",
+        "Name": "voicedesk-rabbitmq-1",
+        "NetIO": "28kB / 24.8kB",
+        "PIDs": "29"
+      }
+    ]
+  },
+  {
+    "time_utc": "2026-12-09T18:43:00.802917+00:00",
+    "containers": [
+      {
+        "BlockIO": "0B / 983kB",
+        "CPUPerc": "1.14%",
+        "Container": "3600c078d7bc99db5cc9d0928996a618191cc0563febfb0c2ce0da929169c07d",
+        "ID": "3600c078d7bc",
+        "MemPerc": "50.59%",
+        "MemUsage": "777.1MiB / 1.5GiB",
+        "Name": "voicedesk-worker-1",
+        "NetIO": "235kB / 206kB",
+        "PIDs": "12"
+      },
+      {
+        "BlockIO": "0B / 233kB",
+        "CPUPerc": "0.15%",
+        "Container": "8c9bfee11f7f9f4704ee5a3472fbaef4a4e419c931fd4b99348a690f20b5b66f",
+        "ID": "8c9bfee11f7f",
+        "MemPerc": "10.65%",
+        "MemUsage": "40.9MiB / 384MiB",
+        "Name": "voicedesk-api-1",
+        "NetIO": "3.11MB / 1.12MB",
+        "PIDs": "2"
+      },
+      {
+        "BlockIO": "0B / 3.68MB",
+        "CPUPerc": "24.23%",
+        "Container": "12f060cc488c6a79b6ab1641c21ef21ca2f07d6d48d4109548481ae83e57621f",
+        "ID": "12f060cc488c",
+        "MemPerc": "30.04%",
+        "MemUsage": "461.4MiB / 1.5GiB",
+        "Name": "voicedesk-scheduler-1",
+        "NetIO": "3.37kB / 2.25kB",
+        "PIDs": "50"
+      },
+      {
+        "BlockIO": "799kB / 70.3MB",
+        "CPUPerc": "0.87%",
+        "Container": "b4ca54a9bb5d68fb89bedad3db0f608ff70f7e0e750bc9f3479d32a29a8e4654",
+        "ID": "b4ca54a9bb5d",
+        "MemPerc": "18.19%",
+        "MemUsage": "69.84MiB / 384MiB",
+        "Name": "voicedesk-grafana-1",
+        "NetIO": "13.5MB / 200kB",
+        "PIDs": "16"
+      },
+      {
+        "BlockIO": "0B / 57.1MB",
+        "CPUPerc": "4.34%",
+        "Container": "60114ef9efec25f4d20456eabfd5844f48df7cff76dc21c25e1005a31337bf09",
+        "ID": "60114ef9efec",
+        "MemPerc": "5.50%",
+        "MemUsage": "28.14MiB / 512MiB",
+        "Name": "voicedesk-postgres-1",
+        "NetIO": "3.17MB / 8.81MB",
+        "PIDs": "7"
+      },
+      {
+        "BlockIO": "123kB / 176kB",
+        "CPUPerc": "0.94%",
+        "Container": "3540f01e3cdc7caaa6b8e12e6fc9a7516d32a4c344389fdf30a70cb995aa6506",
+        "ID": "3540f01e3cdc",
+        "MemPerc": "14.05%",
+        "MemUsage": "71.95MiB / 512MiB",
+        "Name": "voicedesk-rabbitmq-1",
+        "NetIO": "28kB / 24.8kB",
+        "PIDs": "29"
+      }
+    ]
+  },
+  {
+    "time_utc": "2026-12-09T18:43:07.872907+00:00",
+    "containers": [
+      {
+        "BlockIO": "0B / 983kB",
+        "CPUPerc": "1.02%",
+        "Container": "3600c078d7bc99db5cc9d0928996a618191cc0563febfb0c2ce0da929169c07d",
+        "ID": "3600c078d7bc",
+        "MemPerc": "50.59%",
+        "MemUsage": "777.1MiB / 1.5GiB",
+        "Name": "voicedesk-worker-1",
+        "NetIO": "252kB / 220kB",
+        "PIDs": "12"
+      },
+      {
+        "BlockIO": "0B / 233kB",
+        "CPUPerc": "5.63%",
+        "Container": "8c9bfee11f7f9f4704ee5a3472fbaef4a4e419c931fd4b99348a690f20b5b66f",
+        "ID": "8c9bfee11f7f",
+        "MemPerc": "10.66%",
+        "MemUsage": "40.95MiB / 384MiB",
+        "Name": "voicedesk-api-1",
+        "NetIO": "3.24MB / 1.3MB",
+        "PIDs": "3"
+      },
+      {
+        "BlockIO": "0B / 4.98MB",
+        "CPUPerc": "110.31%",
+        "Container": "12f060cc488c6a79b6ab1641c21ef21ca2f07d6d48d4109548481ae83e57621f",
+        "ID": "12f060cc488c",
+        "MemPerc": "30.08%",
+        "MemUsage": "462MiB / 1.5GiB",
+        "Name": "voicedesk-scheduler-1",
+        "NetIO": "4.9kB / 4.3kB",
+        "PIDs": "51"
+      },
+      {
+        "BlockIO": "799kB / 70.3MB",
+        "CPUPerc": "0.20%",
+        "Container": "b4ca54a9bb5d68fb89bedad3db0f608ff70f7e0e750bc9f3479d32a29a8e4654",
+        "ID": "b4ca54a9bb5d",
+        "MemPerc": "18.19%",
+        "MemUsage": "69.84MiB / 384MiB",
+        "Name": "voicedesk-grafana-1",
+        "NetIO": "13.5MB / 200kB",
+        "PIDs": "16"
+      },
+      {
+        "BlockIO": "0B / 57.1MB",
+        "CPUPerc": "7.34%",
+        "Container": "60114ef9efec25f4d20456eabfd5844f48df7cff76dc21c25e1005a31337bf09",
+        "ID": "60114ef9efec",
+        "MemPerc": "5.50%",
+        "MemUsage": "28.18MiB / 512MiB",
+        "Name": "voicedesk-postgres-1",
+        "NetIO": "3.21MB / 8.95MB",
+        "PIDs": "7"
+      },
+      {
+        "BlockIO": "123kB / 176kB",
+        "CPUPerc": "0.45%",
+        "Container": "3540f01e3cdc7caaa6b8e12e6fc9a7516d32a4c344389fdf30a70cb995aa6506",
+        "ID": "3540f01e3cdc",
+        "MemPerc": "14.05%",
+        "MemUsage": "71.95MiB / 512MiB",
+        "Name": "voicedesk-rabbitmq-1",
+        "NetIO": "28kB / 24.8kB",
+        "PIDs": "29"
+      }
+    ]
+  },
+  {
+    "time_utc": "2026-12-09T18:43:14.998010+00:00",
+    "containers": [
+      {
+        "BlockIO": "0B / 983kB",
+        "CPUPerc": "195.09%",
+        "Container": "3600c078d7bc99db5cc9d0928996a618191cc0563febfb0c2ce0da929169c07d",
+        "ID": "3600c078d7bc",
+        "MemPerc": "50.60%",
+        "MemUsage": "777.2MiB / 1.5GiB",
+        "Name": "voicedesk-worker-1",
+        "NetIO": "278kB / 244kB",
+        "PIDs": "12"
+      },
+      {
+        "BlockIO": "0B / 356kB",
+        "CPUPerc": "4.08%",
+        "Container": "8c9bfee11f7f9f4704ee5a3472fbaef4a4e419c931fd4b99348a690f20b5b66f",
+        "ID": "8c9bfee11f7f",
+        "MemPerc": "10.67%",
+        "MemUsage": "40.98MiB / 384MiB",
+        "Name": "voicedesk-api-1",
+        "NetIO": "3.75MB / 1.47MB",
+        "PIDs": "3"
+      },
+      {
+        "BlockIO": "0B / 4.99MB",
+        "CPUPerc": "1.60%",
+        "Container": "12f060cc488c6a79b6ab1641c21ef21ca2f07d6d48d4109548481ae83e57621f",
+        "ID": "12f060cc488c",
+        "MemPerc": "30.14%",
+        "MemUsage": "462.9MiB / 1.5GiB",
+        "Name": "voicedesk-scheduler-1",
+        "NetIO": "4.9kB / 4.3kB",
+        "PIDs": "50"
+      },
+      {
+        "BlockIO": "799kB / 70.3MB",
+        "CPUPerc": "0.09%",
+        "Container": "b4ca54a9bb5d68fb89bedad3db0f608ff70f7e0e750bc9f3479d32a29a8e4654",
+        "ID": "b4ca54a9bb5d",
+        "MemPerc": "18.19%",
+        "MemUsage": "69.84MiB / 384MiB",
+        "Name": "voicedesk-grafana-1",
+        "NetIO": "13.5MB / 200kB",
+        "PIDs": "16"
+      },
+      {
+        "BlockIO": "0B / 57.2MB",
+        "CPUPerc": "4.98%",
+        "Container": "60114ef9efec25f4d20456eabfd5844f48df7cff76dc21c25e1005a31337bf09",
+        "ID": "60114ef9efec",
+        "MemPerc": "5.50%",
+        "MemUsage": "28.14MiB / 512MiB",
+        "Name": "voicedesk-postgres-1",
+        "NetIO": "3.29MB / 9.13MB",
+        "PIDs": "7"
+      },
+      {
+        "BlockIO": "123kB / 188kB",
+        "CPUPerc": "0.51%",
+        "Container": "3540f01e3cdc7caaa6b8e12e6fc9a7516d32a4c344389fdf30a70cb995aa6506",
+        "ID": "3540f01e3cdc",
+        "MemPerc": "14.05%",
+        "MemUsage": "71.96MiB / 512MiB",
+        "Name": "voicedesk-rabbitmq-1",
+        "NetIO": "29.6kB / 26.2kB",
+        "PIDs": "29"
+      }
+    ]
+  },
+  {
+    "time_utc": "2026-12-09T18:43:22.188105+00:00",
+    "containers": [
+      {
+        "BlockIO": "0B / 983kB",
+        "CPUPerc": "156.03%",
+        "Container": "3600c078d7bc99db5cc9d0928996a618191cc0563febfb0c2ce0da929169c07d",
+        "ID": "3600c078d7bc",
+        "MemPerc": "50.62%",
+        "MemUsage": "777.6MiB / 1.5GiB",
+        "Name": "voicedesk-worker-1",
+        "NetIO": "313kB / 276kB",
+        "PIDs": "24"
+      },
+      {
+        "BlockIO": "0B / 455kB",
+        "CPUPerc": "5.13%",
+        "Container": "8c9bfee11f7f9f4704ee5a3472fbaef4a4e419c931fd4b99348a690f20b5b66f",
+        "ID": "8c9bfee11f7f",
+        "MemPerc": "10.68%",
+        "MemUsage": "41.01MiB / 384MiB",
+        "Name": "voicedesk-api-1",
+        "NetIO": "4.11MB / 1.7MB",
+        "PIDs": "2"
+      },
+      {
+        "BlockIO": "0B / 4.99MB",
+        "CPUPerc": "3.44%",
+        "Container": "12f060cc488c6a79b6ab1641c21ef21ca2f07d6d48d4109548481ae83e57621f",
+        "ID": "12f060cc488c",
+        "MemPerc": "30.18%",
+        "MemUsage": "463.5MiB / 1.5GiB",
+        "Name": "voicedesk-scheduler-1",
+        "NetIO": "4.9kB / 4.3kB",
+        "PIDs": "50"
+      },
+      {
+        "BlockIO": "799kB / 70.3MB",
+        "CPUPerc": "0.13%",
+        "Container": "b4ca54a9bb5d68fb89bedad3db0f608ff70f7e0e750bc9f3479d32a29a8e4654",
+        "ID": "b4ca54a9bb5d",
+        "MemPerc": "18.19%",
+        "MemUsage": "69.84MiB / 384MiB",
+        "Name": "voicedesk-grafana-1",
+        "NetIO": "13.5MB / 200kB",
+        "PIDs": "16"
+      },
+      {
+        "BlockIO": "0B / 57.3MB",
+        "CPUPerc": "11.39%",
+        "Container": "60114ef9efec25f4d20456eabfd5844f48df7cff76dc21c25e1005a31337bf09",
+        "ID": "60114ef9efec",
+        "MemPerc": "5.50%",
+        "MemUsage": "28.16MiB / 512MiB",
+        "Name": "voicedesk-postgres-1",
+        "NetIO": "3.36MB / 9.32MB",
+        "PIDs": "7"
+      },
+      {
+        "BlockIO": "123kB / 188kB",
+        "CPUPerc": "0.41%",
+        "Container": "3540f01e3cdc7caaa6b8e12e6fc9a7516d32a4c344389fdf30a70cb995aa6506",
+        "ID": "3540f01e3cdc",
+        "MemPerc": "14.05%",
+        "MemUsage": "71.96MiB / 512MiB",
+        "Name": "voicedesk-rabbitmq-1",
+        "NetIO": "30.9kB / 27.4kB",
+        "PIDs": "29"
+      }
+    ]
+  },
+  {
+    "time_utc": "2026-12-09T18:43:29.274551+00:00",
+    "containers": [
+      {
+        "BlockIO": "0B / 983kB",
+        "CPUPerc": "197.94%",
+        "Container": "3600c078d7bc99db5cc9d0928996a618191cc0563febfb0c2ce0da929169c07d",
+        "ID": "3600c078d7bc",
+        "MemPerc": "51.09%",
+        "MemUsage": "784.7MiB / 1.5GiB",
+        "Name": "voicedesk-worker-1",
+        "NetIO": "345kB / 304kB",
+        "PIDs": "36"
+      },
+      {
+        "BlockIO": "0B / 516kB",
+        "CPUPerc": "3.50%",
+        "Container": "8c9bfee11f7f9f4704ee5a3472fbaef4a4e419c931fd4b99348a690f20b5b66f",
+        "ID": "8c9bfee11f7f",
+        "MemPerc": "10.69%",
+        "MemUsage": "41.05MiB / 384MiB",
+        "Name": "voicedesk-api-1",
+        "NetIO": "4.47MB / 1.93MB",
+        "PIDs": "3"
+      },
+      {
+        "BlockIO": "0B / 5.01MB",
+        "CPUPerc": "2.45%",
+        "Container": "12f060cc488c6a79b6ab1641c21ef21ca2f07d6d48d4109548481ae83e57621f",
+        "ID": "12f060cc488c",
+        "MemPerc": "30.18%",
+        "MemUsage": "463.6MiB / 1.5GiB",
+        "Name": "voicedesk-scheduler-1",
+        "NetIO": "4.9kB / 4.3kB",
+        "PIDs": "50"
+      },
+      {
+        "BlockIO": "799kB / 70.3MB",
+        "CPUPerc": "0.08%",
+        "Container": "b4ca54a9bb5d68fb89bedad3db0f608ff70f7e0e750bc9f3479d32a29a8e4654",
+        "ID": "b4ca54a9bb5d",
+        "MemPerc": "18.19%",
+        "MemUsage": "69.84MiB / 384MiB",
+        "Name": "voicedesk-grafana-1",
+        "NetIO": "13.5MB / 200kB",
+        "PIDs": "16"
+      },
+      {
+        "BlockIO": "0B / 57.5MB",
+        "CPUPerc": "4.02%",
+        "Container": "60114ef9efec25f4d20456eabfd5844f48df7cff76dc21c25e1005a31337bf09",
+        "ID": "60114ef9efec",
+        "MemPerc": "5.50%",
+        "MemUsage": "28.14MiB / 512MiB",
+        "Name": "voicedesk-postgres-1",
+        "NetIO": "3.47MB / 9.57MB",
+        "PIDs": "7"
+      },
+      {
+        "BlockIO": "123kB / 188kB",
+        "CPUPerc": "0.52%",
+        "Container": "3540f01e3cdc7caaa6b8e12e6fc9a7516d32a4c344389fdf30a70cb995aa6506",
+        "ID": "3540f01e3cdc",
+        "MemPerc": "14.06%",
+        "MemUsage": "71.96MiB / 512MiB",
+        "Name": "voicedesk-rabbitmq-1",
+        "NetIO": "32.6kB / 28.8kB",
+        "PIDs": "29"
+      }
+    ]
+  },
+  {
+    "time_utc": "2026-12-09T18:43:36.508241+00:00",
+    "containers": [
+      {
+        "BlockIO": "0B / 983kB",
+        "CPUPerc": "166.19%",
+        "Container": "3600c078d7bc99db5cc9d0928996a618191cc0563febfb0c2ce0da929169c07d",
+        "ID": "3600c078d7bc",
+        "MemPerc": "49.81%",
+        "MemUsage": "765.1MiB / 1.5GiB",
+        "Name": "voicedesk-worker-1",
+        "NetIO": "374kB / 331kB",
+        "PIDs": "44"
+      },
+      {
+        "BlockIO": "0B / 668kB",
+        "CPUPerc": "10.96%",
+        "Container": "8c9bfee11f7f9f4704ee5a3472fbaef4a4e419c931fd4b99348a690f20b5b66f",
+        "ID": "8c9bfee11f7f",
+        "MemPerc": "10.69%",
+        "MemUsage": "41.06MiB / 384MiB",
+        "Name": "voicedesk-api-1",
+        "NetIO": "5.01MB / 2.13MB",
+        "PIDs": "3"
+      },
+      {
+        "BlockIO": "0B / 5.01MB",
+        "CPUPerc": "3.28%",
+        "Container": "12f060cc488c6a79b6ab1641c21ef21ca2f07d6d48d4109548481ae83e57621f",
+        "ID": "12f060cc488c",
+        "MemPerc": "30.19%",
+        "MemUsage": "463.7MiB / 1.5GiB",
+        "Name": "voicedesk-scheduler-1",
+        "NetIO": "4.9kB / 4.3kB",
+        "PIDs": "50"
+      },
+      {
+        "BlockIO": "799kB / 70.3MB",
+        "CPUPerc": "0.11%",
+        "Container": "b4ca54a9bb5d68fb89bedad3db0f608ff70f7e0e750bc9f3479d32a29a8e4654",
+        "ID": "b4ca54a9bb5d",
+        "MemPerc": "18.19%",
+        "MemUsage": "69.84MiB / 384MiB",
+        "Name": "voicedesk-grafana-1",
+        "NetIO": "13.5MB / 200kB",
+        "PIDs": "16"
+      },
+      {
+        "BlockIO": "0B / 57.6MB",
+        "CPUPerc": "5.45%",
+        "Container": "60114ef9efec25f4d20456eabfd5844f48df7cff76dc21c25e1005a31337bf09",
+        "ID": "60114ef9efec",
+        "MemPerc": "5.50%",
+        "MemUsage": "28.16MiB / 512MiB",
+        "Name": "voicedesk-postgres-1",
+        "NetIO": "3.56MB / 9.78MB",
+        "PIDs": "7"
+      },
+      {
+        "BlockIO": "123kB / 213kB",
+        "CPUPerc": "34.60%",
+        "Container": "3540f01e3cdc7caaa6b8e12e6fc9a7516d32a4c344389fdf30a70cb995aa6506",
+        "ID": "3540f01e3cdc",
+        "MemPerc": "14.06%",
+        "MemUsage": "71.97MiB / 512MiB",
+        "Name": "voicedesk-rabbitmq-1",
+        "NetIO": "33.8kB / 29.8kB",
+        "PIDs": "29"
+      }
+    ]
+  },
+  {
+    "time_utc": "2026-12-09T18:43:43.598123+00:00",
+    "containers": [
+      {
+        "BlockIO": "0B / 983kB",
+        "CPUPerc": "199.71%",
+        "Container": "3600c078d7bc99db5cc9d0928996a618191cc0563febfb0c2ce0da929169c07d",
+        "ID": "3600c078d7bc",
+        "MemPerc": "50.40%",
+        "MemUsage": "774.2MiB / 1.5GiB",
+        "Name": "voicedesk-worker-1",
+        "NetIO": "398kB / 352kB",
+        "PIDs": "52"
+      },
+      {
+        "BlockIO": "0B / 795kB",
+        "CPUPerc": "5.47%",
+        "Container": "8c9bfee11f7f9f4704ee5a3472fbaef4a4e419c931fd4b99348a690f20b5b66f",
+        "ID": "8c9bfee11f7f",
+        "MemPerc": "10.69%",
+        "MemUsage": "41.03MiB / 384MiB",
+        "Name": "voicedesk-api-1",
+        "NetIO": "5.48MB / 2.35MB",
+        "PIDs": "2"
+      },
+      {
+        "BlockIO": "0B / 5.04MB",
+        "CPUPerc": "2.53%",
+        "Container": "12f060cc488c6a79b6ab1641c21ef21ca2f07d6d48d4109548481ae83e57621f",
+        "ID": "12f060cc488c",
+        "MemPerc": "30.19%",
+        "MemUsage": "463.7MiB / 1.5GiB",
+        "Name": "voicedesk-scheduler-1",
+        "NetIO": "4.97kB / 4.3kB",
+        "PIDs": "50"
+      },
+      {
+        "BlockIO": "799kB / 70.3MB",
+        "CPUPerc": "0.11%",
+        "Container": "b4ca54a9bb5d68fb89bedad3db0f608ff70f7e0e750bc9f3479d32a29a8e4654",
+        "ID": "b4ca54a9bb5d",
+        "MemPerc": "18.19%",
+        "MemUsage": "69.84MiB / 384MiB",
+        "Name": "voicedesk-grafana-1",
+        "NetIO": "13.5MB / 200kB",
+        "PIDs": "16"
+      },
+      {
+        "BlockIO": "0B / 57.7MB",
+        "CPUPerc": "7.19%",
+        "Container": "60114ef9efec25f4d20456eabfd5844f48df7cff76dc21c25e1005a31337bf09",
+        "ID": "60114ef9efec",
+        "MemPerc": "5.50%",
+        "MemUsage": "28.14MiB / 512MiB",
+        "Name": "voicedesk-postgres-1",
+        "NetIO": "3.65MB / 10MB",
+        "PIDs": "7"
+      },
+      {
+        "BlockIO": "123kB / 225kB",
+        "CPUPerc": "0.51%",
+        "Container": "3540f01e3cdc7caaa6b8e12e6fc9a7516d32a4c344389fdf30a70cb995aa6506",
+        "ID": "3540f01e3cdc",
+        "MemPerc": "14.06%",
+        "MemUsage": "71.98MiB / 512MiB",
+        "Name": "voicedesk-rabbitmq-1",
+        "NetIO": "35.5kB / 31.3kB",
+        "PIDs": "29"
+      }
+    ]
+  },
+  {
+    "time_utc": "2026-12-09T18:43:50.716550+00:00",
+    "containers": [
+      {
+        "BlockIO": "0B / 983kB",
+        "CPUPerc": "196.48%",
+        "Container": "3600c078d7bc99db5cc9d0928996a618191cc0563febfb0c2ce0da929169c07d",
+        "ID": "3600c078d7bc",
+        "MemPerc": "50.03%",
+        "MemUsage": "768.4MiB / 1.5GiB",
+        "Name": "voicedesk-worker-1",
+        "NetIO": "433kB / 383kB",
+        "PIDs": "12"
+      },
+      {
+        "BlockIO": "0B / 852kB",
+        "CPUPerc": "3.17%",
+        "Container": "8c9bfee11f7f9f4704ee5a3472fbaef4a4e419c931fd4b99348a690f20b5b66f",
+        "ID": "8c9bfee11f7f",
+        "MemPerc": "10.68%",
+        "MemUsage": "41.02MiB / 384MiB",
+        "Name": "voicedesk-api-1",
+        "NetIO": "5.8MB / 2.54MB",
+        "PIDs": "2"
+      },
+      {
+        "BlockIO": "0B / 5.04MB",
+        "CPUPerc": "1.71%",
+        "Container": "12f060cc488c6a79b6ab1641c21ef21ca2f07d6d48d4109548481ae83e57621f",
+        "ID": "12f060cc488c",
+        "MemPerc": "30.22%",
+        "MemUsage": "464.1MiB / 1.5GiB",
+        "Name": "voicedesk-scheduler-1",
+        "NetIO": "4.97kB / 4.3kB",
+        "PIDs": "50"
+      },
+      {
+        "BlockIO": "799kB / 70.3MB",
+        "CPUPerc": "0.10%",
+        "Container": "b4ca54a9bb5d68fb89bedad3db0f608ff70f7e0e750bc9f3479d32a29a8e4654",
+        "ID": "b4ca54a9bb5d",
+        "MemPerc": "18.19%",
+        "MemUsage": "69.84MiB / 384MiB",
+        "Name": "voicedesk-grafana-1",
+        "NetIO": "13.5MB / 200kB",
+        "PIDs": "16"
+      },
+      {
+        "BlockIO": "0B / 57.7MB",
+        "CPUPerc": "7.09%",
+        "Container": "60114ef9efec25f4d20456eabfd5844f48df7cff76dc21c25e1005a31337bf09",
+        "ID": "60114ef9efec",
+        "MemPerc": "5.50%",
+        "MemUsage": "28.15MiB / 512MiB",
+        "Name": "voicedesk-postgres-1",
+        "NetIO": "3.74MB / 10.2MB",
+        "PIDs": "7"
+      },
+      {
+        "BlockIO": "123kB / 242kB",
+        "CPUPerc": "0.14%",
+        "Container": "3540f01e3cdc7caaa6b8e12e6fc9a7516d32a4c344389fdf30a70cb995aa6506",
+        "ID": "3540f01e3cdc",
+        "MemPerc": "14.06%",
+        "MemUsage": "71.98MiB / 512MiB",
+        "Name": "voicedesk-rabbitmq-1",
+        "NetIO": "36.7kB / 32.2kB",
+        "PIDs": "29"
+      }
+    ]
+  },
+  {
+    "time_utc": "2026-12-09T18:43:57.808859+00:00",
+    "containers": [
+      {
+        "BlockIO": "0B / 983kB",
+        "CPUPerc": "114.46%",
+        "Container": "3600c078d7bc99db5cc9d0928996a618191cc0563febfb0c2ce0da929169c07d",
+        "ID": "3600c078d7bc",
+        "MemPerc": "48.34%",
+        "MemUsage": "742.5MiB / 1.5GiB",
+        "Name": "voicedesk-worker-1",
+        "NetIO": "465kB / 412kB",
+        "PIDs": "24"
+      },
+      {
+        "BlockIO": "0B / 958kB",
+        "CPUPerc": "4.66%",
+        "Container": "8c9bfee11f7f9f4704ee5a3472fbaef4a4e419c931fd4b99348a690f20b5b66f",
+        "ID": "8c9bfee11f7f",
+        "MemPerc": "10.69%",
+        "MemUsage": "41.06MiB / 384MiB",
+        "Name": "voicedesk-api-1",
+        "NetIO": "6.21MB / 2.77MB",
+        "PIDs": "3"
+      },
+      {
+        "BlockIO": "0B / 5.06MB",
+        "CPUPerc": "3.83%",
+        "Container": "12f060cc488c6a79b6ab1641c21ef21ca2f07d6d48d4109548481ae83e57621f",
+        "ID": "12f060cc488c",
+        "MemPerc": "30.22%",
+        "MemUsage": "464.2MiB / 1.5GiB",
+        "Name": "voicedesk-scheduler-1",
+        "NetIO": "4.97kB / 4.3kB",
+        "PIDs": "50"
+      },
+      {
+        "BlockIO": "799kB / 70.3MB",
+        "CPUPerc": "0.06%",
+        "Container": "b4ca54a9bb5d68fb89bedad3db0f608ff70f7e0e750bc9f3479d32a29a8e4654",
+        "ID": "b4ca54a9bb5d",
+        "MemPerc": "18.19%",
+        "MemUsage": "69.84MiB / 384MiB",
+        "Name": "voicedesk-grafana-1",
+        "NetIO": "13.5MB / 200kB",
+        "PIDs": "16"
+      },
+      {
+        "BlockIO": "0B / 57.9MB",
+        "CPUPerc": "5.89%",
+        "Container": "60114ef9efec25f4d20456eabfd5844f48df7cff76dc21c25e1005a31337bf09",
+        "ID": "60114ef9efec",
+        "MemPerc": "5.50%",
+        "MemUsage": "28.15MiB / 512MiB",
+        "Name": "voicedesk-postgres-1",
+        "NetIO": "3.83MB / 10.4MB",
+        "PIDs": "7"
+      },
+      {
+        "BlockIO": "123kB / 254kB",
+        "CPUPerc": "18.30%",
+        "Container": "3540f01e3cdc7caaa6b8e12e6fc9a7516d32a4c344389fdf30a70cb995aa6506",
+        "ID": "3540f01e3cdc",
+        "MemPerc": "14.06%",
+        "MemUsage": "71.98MiB / 512MiB",
+        "Name": "voicedesk-rabbitmq-1",
+        "NetIO": "37.8kB / 33.2kB",
+        "PIDs": "29"
+      }
+    ]
+  },
+  {
+    "time_utc": "2026-12-09T18:44:04.911625+00:00",
+    "containers": [
+      {
+        "BlockIO": "0B / 983kB",
+        "CPUPerc": "192.85%",
+        "Container": "3600c078d7bc99db5cc9d0928996a618191cc0563febfb0c2ce0da929169c07d",
+        "ID": "3600c078d7bc",
+        "MemPerc": "56.07%",
+        "MemUsage": "861.2MiB / 1.5GiB",
+        "Name": "voicedesk-worker-1",
+        "NetIO": "488kB / 432kB",
+        "PIDs": "28"
+      },
+      {
+        "BlockIO": "0B / 958kB",
+        "CPUPerc": "4.27%",
+        "Container": "8c9bfee11f7f9f4704ee5a3472fbaef4a4e419c931fd4b99348a690f20b5b66f",
+        "ID": "8c9bfee11f7f",
+        "MemPerc": "10.78%",
+        "MemUsage": "41.41MiB / 384MiB",
+        "Name": "voicedesk-api-1",
+        "NetIO": "6.73MB / 2.95MB",
+        "PIDs": "3"
+      },
+      {
+        "BlockIO": "73.7kB / 7.14MB",
+        "CPUPerc": "49.39%",
+        "Container": "12f060cc488c6a79b6ab1641c21ef21ca2f07d6d48d4109548481ae83e57621f",
+        "ID": "12f060cc488c",
+        "MemPerc": "30.32%",
+        "MemUsage": "465.8MiB / 1.5GiB",
+        "Name": "voicedesk-scheduler-1",
+        "NetIO": "6.49kB / 6.34kB",
+        "PIDs": "50"
+      },
+      {
+        "BlockIO": "799kB / 70.3MB",
+        "CPUPerc": "0.12%",
+        "Container": "b4ca54a9bb5d68fb89bedad3db0f608ff70f7e0e750bc9f3479d32a29a8e4654",
+        "ID": "b4ca54a9bb5d",
+        "MemPerc": "18.19%",
+        "MemUsage": "69.84MiB / 384MiB",
+        "Name": "voicedesk-grafana-1",
+        "NetIO": "13.5MB / 200kB",
+        "PIDs": "16"
+      },
+      {
+        "BlockIO": "0B / 57.9MB",
+        "CPUPerc": "4.78%",
+        "Container": "60114ef9efec25f4d20456eabfd5844f48df7cff76dc21c25e1005a31337bf09",
+        "ID": "60114ef9efec",
+        "MemPerc": "5.51%",
+        "MemUsage": "28.2MiB / 512MiB",
+        "Name": "voicedesk-postgres-1",
+        "NetIO": "3.91MB / 10.6MB",
+        "PIDs": "7"
+      },
+      {
+        "BlockIO": "123kB / 254kB",
+        "CPUPerc": "0.22%",
+        "Container": "3540f01e3cdc7caaa6b8e12e6fc9a7516d32a4c344389fdf30a70cb995aa6506",
+        "ID": "3540f01e3cdc",
+        "MemPerc": "14.06%",
+        "MemUsage": "71.98MiB / 512MiB",
+        "Name": "voicedesk-rabbitmq-1",
+        "NetIO": "39kB / 34.2kB",
+        "PIDs": "29"
+      }
+    ]
+  },
+  {
+    "time_utc": "2026-12-09T18:44:12.028831+00:00",
+    "containers": [
+      {
+        "BlockIO": "0B / 983kB",
+        "CPUPerc": "203.90%",
+        "Container": "3600c078d7bc99db5cc9d0928996a618191cc0563febfb0c2ce0da929169c07d",
+        "ID": "3600c078d7bc",
+        "MemPerc": "51.48%",
+        "MemUsage": "790.7MiB / 1.5GiB",
+        "Name": "voicedesk-worker-1",
+        "NetIO": "515kB / 457kB",
+        "PIDs": "36"
+      },
+      {
+        "BlockIO": "0B / 958kB",
+        "CPUPerc": "3.92%",
+        "Container": "8c9bfee11f7f9f4704ee5a3472fbaef4a4e419c931fd4b99348a690f20b5b66f",
+        "ID": "8c9bfee11f7f",
+        "MemPerc": "10.79%",
+        "MemUsage": "41.43MiB / 384MiB",
+        "Name": "voicedesk-api-1",
+        "NetIO": "7.21MB / 3.19MB",
+        "PIDs": "3"
+      },
+      {
+        "BlockIO": "73.7kB / 7.16MB",
+        "CPUPerc": "1.52%",
+        "Container": "12f060cc488c6a79b6ab1641c21ef21ca2f07d6d48d4109548481ae83e57621f",
+        "ID": "12f060cc488c",
+        "MemPerc": "30.33%",
+        "MemUsage": "465.9MiB / 1.5GiB",
+        "Name": "voicedesk-scheduler-1",
+        "NetIO": "6.58kB / 6.43kB",
+        "PIDs": "50"
+      },
+      {
+        "BlockIO": "799kB / 70.3MB",
+        "CPUPerc": "0.42%",
+        "Container": "b4ca54a9bb5d68fb89bedad3db0f608ff70f7e0e750bc9f3479d32a29a8e4654",
+        "ID": "b4ca54a9bb5d",
+        "MemPerc": "18.19%",
+        "MemUsage": "69.84MiB / 384MiB",
+        "Name": "voicedesk-grafana-1",
+        "NetIO": "13.5MB / 200kB",
+        "PIDs": "16"
+      },
+      {
+        "BlockIO": "0B / 58MB",
+        "CPUPerc": "4.52%",
+        "Container": "60114ef9efec25f4d20456eabfd5844f48df7cff76dc21c25e1005a31337bf09",
+        "ID": "60114ef9efec",
+        "MemPerc": "5.51%",
+        "MemUsage": "28.19MiB / 512MiB",
+        "Name": "voicedesk-postgres-1",
+        "NetIO": "4.01MB / 10.8MB",
+        "PIDs": "7"
+      },
+      {
+        "BlockIO": "123kB / 279kB",
+        "CPUPerc": "0.20%",
+        "Container": "3540f01e3cdc7caaa6b8e12e6fc9a7516d32a4c344389fdf30a70cb995aa6506",
+        "ID": "3540f01e3cdc",
+        "MemPerc": "14.06%",
+        "MemUsage": "71.98MiB / 512MiB",
+        "Name": "voicedesk-rabbitmq-1",
+        "NetIO": "40.1kB / 35.2kB",
+        "PIDs": "29"
+      }
+    ]
+  }
+]
